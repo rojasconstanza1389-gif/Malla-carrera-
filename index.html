@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Malla Curricular Psicología</title>
+<style>
+    body {
+        font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+        background: #f5f7fa;
+        margin: 0;
+        padding: 24px;
+        color: #2c3e50;
+    }
+    h1 {
+        text-align: center;
+        margin-bottom: 28px;
+        font-weight: 600;
+    }
+    .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 18px;
+    }
+    .level {
+        background: #ffffff;
+        border-radius: 14px;
+        padding: 14px;
+        box-shadow: 0 6px 14px rgba(0,0,0,0.06);
+    }
+    .level h2 {
+        text-align: center;
+        font-size: 17px;
+        margin: 6px 0 12px;
+        color: #34495e;
+    }
+    .subject {
+        background: #eef3f8;
+        border-radius: 10px;
+        padding: 10px 12px;
+        margin-bottom: 10px;
+        cursor: pointer;
+        position: relative;
+        transition: all .2s ease;
+        font-size: 14px;
+    }
+    .subject:hover {
+        background: #e1ebf5;
+    }
+    .subject.approved {
+        background: #d7f2e3;
+        color: #1e7e34;
+        text-decoration: line-through;
+    }
+    .subject.locked {
+        background: #f0f1f2;
+        color: #9aa0a6;
+        cursor: not-allowed;
+    }
+    .subject.locked:hover::after {
+        content: attr(data-tooltip);
+        position: absolute;
+        bottom: 115%;
+        left: 50%;
+        transform: translateX(-50%);
+        background: #2c3e50;
+        color: #ffffff;
+        padding: 6px 10px;
+        border-radius: 8px;
+        font-size: 12px;
+        white-space: nowrap;
+        z-index: 20;
+    }
+</style>
+</head>
+<body>
+
+<h1>Malla Curricular – Psicología</h1>
+
+<div class="grid" id="malla"></div>
+
+<script>
+/* =========================
+   MALLA CURRICULAR COMPLETA
+   ========================= */
+
+const curriculum = [
+{
+ level: "Nivel 1",
+ subjects: [
+  {id:"PSIC1415", name:"Introducción a la Psicología", prereq:[]},
+  {id:"PSIC1416", name:"Fundamentos Socioculturales de la Psicología", prereq:[]},
+  {id:"PSIC1417", name:"Fundamentos Biológicos del Comportamiento", prereq:[]},
+  {id:"PSIC1418", name:"Filosofía y Psicología", prereq:[]},
+  {id:"PSIC1101", name:"Inglés I", prereq:[]},
+  {id:"PSIC1308", name:"Habilidades de Formación Inicial", prereq:[]}
+ ]
+},
+{
+ level: "Nivel 2",
+ subjects: [
+  {id:"PSIC1419", name:"Modelos Sistémicos", prereq:[]},
+  {id:"PSIC1420", name:"Procesos Psicológicos", prereq:[]},
+  {id:"PSIC1423", name:"Metodología de la Investigación", prereq:[]},
+  {id:"PSIC1421", name:"Teorías de Psicología Social", prereq:["PSIC1416"]},
+  {id:"PSIC1422", name:"Neurociencia Cognitiva y del Desarrollo", prereq:["PSIC1417"]},
+  {id:"PSIC1112", name:"Inglés II", prereq:["PSIC1101"]}
+ ]
+},
+{
+ level: "Nivel 3",
+ subjects: [
+  {id:"PSIC1424", name:"Modelos Conductual Cognitivos", prereq:[]},
+  {id:"PSIC1428", name:"Modelos Psicoanalíticos", prereq:[]},
+  {id:"PSIC1429", name:"Modelo Humanista Experiencial", prereq:[]},
+  {id:"PSIC1425", name:"Personalidad", prereq:["PSIC1420"]},
+  {id:"PSIC1075", name:"Psicología del Desarrollo I", prereq:["PSIC1420"]},
+  {id:"PSIC1426", name:"Psicología Social Aplicada", prereq:["PSIC1421"]},
+  {id:"PSIC1427", name:"Neurociencia Afectiva y Social", prereq:["PSIC1422"]},
+  {id:"PSIC1113", name:"Inglés III", prereq:["PSIC1101","PSIC1112"]}
+ ]
+},
+{
+ level: "Nivel 4",
+ subjects: [
+  {id:"PSIC0019", name:"Electivo de Formación Integral I", prereq:[]},
+  {id:"PSIC1081", name:"Psicología del Desarrollo II", prereq:["PSIC1075"]},
+  {id:"PSIC1430", name:"Psicopatología", prereq:["PSIC1427"]},
+  {id:"PSIC1431", name:"Taller de Integración I", prereq:["PSIC1308","PSIC1420","PSIC1421","PSIC1423"]}
+ ]
+},
+{
+ level: "Nivel 5",
+ subjects: [
+  {id:"PSIC1432", name:"Técnicas de Evaluación Psicológica", prereq:[]},
+  {id:"PSIC0020", name:"Electivo de Formación Integral II", prereq:[]},
+  {id:"PSIC1433", name:"Psiquiatría", prereq:["PSIC1430"]},
+  {id:"PSIC1434", name:"Psicología del Trabajo y las Organizaciones", prereq:["PSIC1426"]},
+  {id:"PSIC1436", name:"Psicología Educacional", prereq:["PSIC1075"]},
+  {id:"PSIC1435", name:"Métodos Cuantitativos en Psicología", prereq:["PSIC1423"]}
+ ]
+},
+{
+ level: "Nivel 6",
+ subjects: [
+  {id:"PSIC1437", name:"Diagnóstico Clínico Adulto I", prereq:["PSIC1432"]},
+  {id:"PSICCIJ", name:"Clínica Infanto Juvenil", prereq:["PSIC1081"]},
+  {id:"PSICICO", name:"Intervenciones en Contextos Organizacionales", prereq:["PSIC1434"]},
+  {id:"PSICIE", name:"Intervención en Psicología Educativa", prereq:["PSIC1436"]},
+  {id:"PSICMC", name:"Métodos Cualitativos en Psicología", prereq:[]}
+ ]
+},
+{
+ level: "Nivel 7",
+ subjects: [
+  {id:"PSIC1438", name:"Diagnóstico Clínico Adulto II", prereq:["PSIC1437"]},
+  {id:"PSIC1439", name:"Psicodiagnóstico Infanto Juvenil", prereq:["PSICCIJ"]},
+  {id:"PSIC1440", name:"Introducción a la Psicología Clínica", prereq:["PSIC1437"]},
+  {id:"PSIC1441", name:"Psicología Jurídica", prereq:["PSIC1426"]},
+  {id:"PSIC1442", name:"Psicología Comunitaria S", prereq:[]},
+  {id:"PSIC1443", name:"Electivo de Especialidad I", prereq:[]}
+ ]
+},
+{
+ level: "Nivel 8",
+ subjects: [
+  {id:"PSIC1444", name:"Psicoterapia Infanto Juvenil", prereq:["PSIC1439"]},
+  {id:"PSIC1445", name:"Seminario de Investigación I", prereq:["PSIC1435","PSICMC"]},
+  {id:"PSIC1446", name:"Taller de Integración II", prereq:["PSIC1442","PSIC1432","PSICCIJ","PSICICO","PSICIE"]},
+  {id:"PSIC1447", name:"Intervenciones en Psicología Clínica", prereq:[]},
+  {id:"PSIC1448", name:"Electivo de Especialidad II", prereq:[]}
+ ]
+},
+{
+ level: "Nivel 9",
+ subjects: [
+  {id:"PSIC1449", name:"Seminario de Investigación II", prereq:["PSIC1445"]},
+  {id:"PSIC1450A", name:"Taller de Especialización I", prereq:["PSIC1442","PSICICO","PSICIE","PSIC1438","PSIC1439","PSIC1440","PSIC1441"]},
+  {id:"PSIC1450B", name:"Taller de Especialización II", prereq:["PSIC1442","PSICICO","PSICIE","PSIC1438","PSIC1439","PSIC1440","PSIC1441"]},
+  {id:"PSICGRADO", name:"Examen de Grado (SEM)", prereq:[]}
+ ]
+},
+{
+ level: "Nivel 10",
+ subjects: [
+  {id:"PSIC1451", name:"Práctica Profesional", prereq:[]},
+  {id:"EXTTITULO", name:"Examen de Título", prereq:[]}
+ ]
+}
+];
+
+/* =========================
+   LÓGICA INTERACTIVA
+   ========================= */
+
+const container = document.getElementById("malla");
+let progress = JSON.parse(localStorage.getItem("psicologia_progress")) || {};
+
+function approved(id){ return progress[id] === true; }
+function prereqMet(req){ return req.every(r => approved(r)); }
+
+function render(){
+ container.innerHTML = "";
+ curriculum.forEach(level=>{
+  const lv = document.createElement("div");
+  lv.className = "level";
+  lv.innerHTML = `<h2>${level.level}</h2>`;
+  level.subjects.forEach(s=>{
+   const div = document.createElement("div");
+   div.className = "subject";
+   div.textContent = s.name;
+
+   const ok = approved(s.id);
+   const unlocked = prereqMet(s.prereq);
+
+   if(ok) div.classList.add("approved");
+   if(!unlocked && !ok){
+     div.classList.add("locked");
+     div.dataset.tooltip = "Falta aprobar: " + s.prereq.map(id=>{
+       for(const l of curriculum){
+         const f = l.subjects.find(x=>x.id===id);
+         if(f) return f.name;
+       }
+       return id;
+     }).join(", ");
+   }
+
+   div.onclick = ()=>{
+     if(!unlocked && !ok) return;
+     progress[s.id] = !ok;
+     localStorage.setItem("psicologia_progress", JSON.stringify(progress));
+     render();
+   };
+
+   lv.appendChild(div);
+  });
+  container.appendChild(lv);
+ });
+}
+
+render();
+</script>
+
+</body>
+</html>
